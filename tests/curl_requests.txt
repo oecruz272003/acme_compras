@@ -1,0 +1,32 @@
+# Pruebas CURL para Postman
+### Verificar disponibilidad de inventario - Éxito
+curl -X GET http://localhost:3000/MS/purshase/MScheckInventory/V1/chekProductInventory/000000000000001234 \
+  -H "transactionid: BSKUE-091FGGE-FFSD33" \
+  -H "date: 2025-08-04T12:00:00.000Z" \
+  -H "x-api-key: 6eb21132f8b545fff5aa5909181cf60b=09c55a07fb762d2f574b380a923eb897"
+
+### Verificar disponibilidad de inventario - No encontrado
+curl -X GET http://localhost:3000/MS/purshase/MScheckInventory/V1/chekProductInventory/000000000000000000 \
+  -H "transactionid: BSKUE-091FGGE-FFSD34" \
+  -H "date: 2025-08-04T12:00:00.000Z" \
+  -H "x-api-key: 6eb21132f8b545fff5aa5909181cf60b=09c55a07fb762d2f574b380a923eb897"
+
+### Crear orden de compra - Éxito
+curl -X POST http://localhost:3000/MS/purshase/MScreateOrderPurshase/V1/createOrder \
+  -H "Content-Type: application/json" \
+  -H "transactionid: BSKUE-091FGGE-FFSD35" \
+  -H "date: 2025-08-04T12:05:00.000Z" \
+  -H "x-api-key: 6eb21132f8b545fff5aa5909181cf60b=09c55a07fb762d2f574b380a923eb897" \
+  -d '{
+    "productId": "PRD12345",
+    "units": 3,
+    "price": 150,
+    "clientID": "CUST001",
+    "product_description": "Any Product",
+    "product_category": "grocery"
+}'
+
+### Crear orden de compra - Error por falta de header
+curl -X POST http://localhost:3000/MS/purshase/MScreateOrderPurshase/V1/createOrder \
+  -H "Content-Type: application/json" \
+  -d '{}'

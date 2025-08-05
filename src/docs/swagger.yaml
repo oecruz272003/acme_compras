@@ -1,0 +1,77 @@
+# Documentación Swagger YAML
+openapi: 3.0.0\info:
+  title: Microservicios Inventario y Orden
+  version: 1.0.0
+paths:
+  /MS/purshase/MScheckInventory/V1/chekProductInventory/{productId}:
+    get:
+      summary: Consulta disponibilidad de inventario
+      parameters:
+        - in: path
+          name: productId
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: transactionid
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: date
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: x-api-key
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Inventario encontrado
+        '404':
+          description: Producto no encontrado
+  /MS/purshase/MScreateOrderPurshase/V1/createOrder:
+    post:
+      summary: Crear orden de compra
+      parameters:
+        - in: header
+          name: transactionid
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: date
+          schema:
+            type: string
+          required: true
+        - in: header
+          name: x-api-key
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productId:
+                  type: string
+                units:
+                  type: integer
+                price:
+                  type: number
+                clientID:
+                  type: string
+                product_description:
+                  type: string
+                product_category:
+                  type: string
+      responses:
+        '200':
+          description: Orden creada exitosamente
+        '500':
+          description: Error en el servidor
